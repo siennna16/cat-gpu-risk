@@ -61,17 +61,22 @@ Indicative ROL = (EL + 0.25σ) ÷ (1 − 10% expenses) ÷ limit. This is a teach
 
 ## Performance
 
-CPU results below are from a 2-core cloud machine. **GPU results: run the Colab notebook (free T4 GPU) and paste the table from `results/benchmark_notebook/benchmark.csv` here.**
+All timings below come from **one Google Colab session**: its 2-core CPU for NumPy and PyTorch-CPU, and an **NVIDIA Tesla T4** for PyTorch-CUDA. Same code, same inputs.
 
-| Stage | Size | NumPy | PyTorch CPU | PyTorch CUDA (T4) |
-|---|---|---:|---:|---:|
-| ELT (events × locations) | 20k × 20k = 400m pairs | 11.7 s | 5.5 s | _to run_ |
-| YLT | 1m years | 0.35 s | 0.28 s | _to run_ |
-| YLT + 100 XoL layers | 1m years | 1.19 s | 0.93 s | _to run_ |
+| Stage | Size | NumPy (CPU) | PyTorch (CPU) | PyTorch CUDA (T4) | GPU speed-up |
+|---|---|---:|---:|---:|---:|
+| ELT (events × locations) | 20k × 20k = 400m pairs | 22.7 s | 19.7 s | **0.53 s** | **42×** |
+| YLT | 1m years | 0.49 s | 0.94 s | **0.017 s** | **29×** |
+| YLT + 100 XoL layers | 1m years | 4.83 s | 2.41 s | **0.41 s** | **12×** |
 
-![Benchmark](results/benchmark_cpu/benchmark.png)
+- **The biggest gain is where the compute is.** The event × location step is 42× faster on the GPU, and the gap widens with portfolio size: 26× at 1,000 locations, 32× at 5,000, 42× at 20,000.
+- **No accuracy cost.** GPU and NumPy event losses agree to a maximum relative difference of 7.4e-05.
+- **Memory is modest:** peak GPU memory 1.7 GB for the largest ELT run, 275 MB for the 100-layer grid over a million years.
+- With about two loss-causing events a year, the year simulation is already fast on a CPU; at vendor scale (hundreds of thousands of events, millions of locations) the ELT step is what turns hours into minutes.
 
-**What the CPU numbers already show:** the event × location ELT step is where the compute goes. With about two loss-causing events a year, simulating a million years is cheap even on a CPU. The GPU case is strongest for the hazard/vulnerability step and for large layer grids, and it grows with portfolio size and catalogue size (vendor catalogues run to hundreds of thousands of events and portfolios to millions of locations).
+![Benchmark (CPU run)](results/benchmark_cpu/benchmark.png)
+
+*Chart: an earlier CPU-only run (NumPy vs PyTorch-CPU). Run the Colab notebook to reproduce the GPU chart.*
 
 ## Run it
 
