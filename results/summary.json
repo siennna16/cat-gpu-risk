@@ -1,0 +1,23 @@
+{
+  "years_simulated": 200000,
+  "occurrences_simulated": 382161,
+  "AAL": 128049497.4164909,
+  "AAL_std_error": 573561.1325022113,
+  "annual_std": 256504336.3053417,
+  "OEP_100": 1116711774.7200003,
+  "OEP_200": 1453520511.3600006,
+  "AEP_100": 1258695088.6400003,
+  "AEP_200": 1602272829.440004,
+  "VaR_99.5_AEP": 1602272829.440004,
+  "TVaR_99_AEP": 1780215157.056,
+  "TVaR_99.5_AEP": 2148915203.2,
+  "backend": "numpy-cpu",
+  "total_tiv": 40000000000.0,
+  "n_locations": 5000,
+  "n_catalogue_events": 20000,
+  "n_elt_events": 4481,
+  "loss_causing_event_rate": 1.9183586831244979,
+  "seconds_elt": 2.3448372650000238,
+  "seconds_ylt": 0.06673460499996509,
+  "seconds_grid": 0.2701148959999955
+}
